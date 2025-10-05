@@ -1,0 +1,68 @@
+package com.zzorg.apps.entity;
+
+import com.zzorg.apps.annotation.PrimaryKey;
+import lombok.*;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+@AllArgsConstructor
+@NoArgsConstructor
+@ToString
+@Builder
+@Getter
+@Setter
+public class Player {
+
+    @PrimaryKey
+    private Long id;
+
+    private BigDecimal cash;
+
+    private Integer level;
+
+    private String name;
+
+    private LocalDateTime created_at;
+
+    private LocalDateTime updated_at;
+
+    static public Player newPlayer(String name){
+        return Player.builder()
+                .name(name)
+                .id(null)
+                .cash(BigDecimal.ZERO)
+                .level(1)
+                .created_at(LocalDateTime.now())
+                .updated_at(LocalDateTime.now())
+                .build();
+    }
+
+    public void replaceNullAttribute(Player player) {
+        if(cash == null) cash = player.getCash();
+        if(level == null) level = player.getLevel();
+        if(name == null) name = player.getName();
+        if(created_at == null) created_at = player.getCreated_at();
+        if(updated_at == null) updated_at = player.getUpdated_at();
+
+    }
+    public LocalDateTime getCreatedAt(){
+        return created_at;
+    }
+
+    public void setCreatedAt(LocalDateTime date){
+        this.created_at = date;
+    }
+
+    public LocalDateTime getUpdatedAt(){
+        return updated_at;
+    }
+
+    public void setUpdatedAt(LocalDateTime date){
+        this.updated_at = date;
+    }
+
+
+
+
+}

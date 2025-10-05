@@ -5,16 +5,22 @@ import com.zzorg.apps.config.ApplicationProperties;
 import com.zzorg.apps.db.DatabaseConnection;
 import com.zzorg.apps.db.FlywayMigration;
 import com.zzorg.apps.db.H2Console;
+import com.zzorg.apps.entity.Player;
 import com.zzorg.apps.exception.DatabaseException;
+import com.zzorg.apps.httpServer.ServerJavalin;
+import com.zzorg.apps.service.PlayerService;
+import io.javalin.Javalin;
 
+import java.math.BigDecimal;
 import java.sql.Connection;
-import java.sql.SQLException;
+import java.util.List;
+import java.util.Optional;
 
-/**
- * Hello world!
- */
+
 public class App {
     public static void main(String[] args) {
+
+        Javalin App = ServerJavalin.getServer();
 
         AppConfig appConfig = ApplicationProperties.getConfig();
         System.out.println(appConfig.getAppName() + " Version: " + appConfig.getAppVersion());
@@ -32,9 +38,13 @@ public class App {
         // Auto migrate database
         if(appConfig.isFlyway()) FlywayMigration.migrate();
 
+        PlayerService playerService = new PlayerService();
 
-        while (true){
-            //System.out.println("Server running");
-        }
+        List<Player> listOfPlayer = playerService.findAll();
+
+        listOfPlayer
+                .forEach(System.out::println);
+
+
     }
 }

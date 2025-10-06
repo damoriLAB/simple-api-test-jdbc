@@ -2,6 +2,7 @@ package com.zzorg.apps.domain.repository.DAO;
 import com.zzorg.apps.domain.entity.Item;
 import com.zzorg.apps.domain.entity.Player;
 import com.zzorg.apps.domain.exception.BusinessException;
+import com.zzorg.apps.domain.exception.EntityNotFound;
 import com.zzorg.apps.domain.repository.ItemRepository;
 import com.zzorg.apps.domain.repository.PlayerRepository;
 import com.zzorg.apps.context.RepositoryFactory;
@@ -28,9 +29,9 @@ public class PlayerDAO extends GeneralDAO<Player> implements PlayerRepository {
 
     @Override
     public Player save(Player player){
-        Player newPlayer = Player.newPlayer(player.getName());
-        super.insert(newPlayer);
-        return newPlayer;
+        super.insert(player);
+        return player;
+
     }
 
     @Override
@@ -64,7 +65,7 @@ public class PlayerDAO extends GeneralDAO<Player> implements PlayerRepository {
     @Override
     public void deleteById(long id) {
         Player foundedPlayer = super.findById(id);
-        if(foundedPlayer == null) throw  new BusinessException("There is no Player with ID: " + id);
+        if(foundedPlayer == null) throw  new EntityNotFound("There is no Player with ID: " + id);
 
         super.deleteById(id);
     }
@@ -108,7 +109,7 @@ public class PlayerDAO extends GeneralDAO<Player> implements PlayerRepository {
                         .id(item_id)
                         .player(player)
                         .player_id(player_id)
-                        .name("item_name")
+                        .name(rs.getString("item_name"))
                         .damage(rs.getInt("damage"))
                         .peso(rs.getBigDecimal("peso"))
                         .type(rs.getString("type"))

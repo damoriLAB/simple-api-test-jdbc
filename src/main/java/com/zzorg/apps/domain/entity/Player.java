@@ -1,5 +1,6 @@
 package com.zzorg.apps.domain.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.zzorg.apps.domain.annotation.PrimaryKey;
 import lombok.*;
 
@@ -49,6 +50,7 @@ public class Player {
         if(updated_at == null) updated_at = player.getUpdated_at();
 
     }
+    @JsonIgnore
     public LocalDateTime getCreatedAt(){
         return created_at;
     }
@@ -57,6 +59,7 @@ public class Player {
         this.created_at = date;
     }
 
+    @JsonIgnore
     public LocalDateTime getUpdatedAt(){
         return updated_at;
     }

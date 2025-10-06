@@ -10,6 +10,10 @@ public class ItemController {
 
     static  final  ItemService itemService = AppContext.getInstance().getServiceFactory().getItemService();
 
+    public static Handler home = context -> {
+        context.result("Item Home");
+    };
+
     public static Handler showAll = context -> {
         context.json(itemService.findAll());
     };

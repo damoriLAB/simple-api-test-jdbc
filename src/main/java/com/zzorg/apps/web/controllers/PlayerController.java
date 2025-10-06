@@ -2,8 +2,11 @@ package com.zzorg.apps.web.controllers;
 
 
 import com.zzorg.apps.context.AppContext;
+import com.zzorg.apps.domain.entity.Player;
+import com.zzorg.apps.web.DTO.request.PlayerRequest;
 import com.zzorg.apps.web.service.PlayerService;
 import io.javalin.http.Handler;
+
 
 import java.util.Optional;
 
@@ -14,6 +17,13 @@ public class PlayerController {
     public static Handler home = context -> {
         context.result("home player");
 
+    };
+
+    public static Handler create = context -> {
+
+        PlayerRequest pl = context.bodyAsClass(PlayerRequest.class);
+        Player newPlayer = playerService.create(Player.newPlayer(pl.name()));
+        context.json(newPlayer);
     };
 
     public static Handler showAll = context -> {
@@ -42,7 +52,9 @@ public class PlayerController {
     };
 
     public static Handler deleteById = context -> {
-        context.result("delete player");
+        Long id = context.pathParamAsClass("id", Long.class).get();
+        playerService.deleteById(id);
+        context.json(id);
 
     };
 
